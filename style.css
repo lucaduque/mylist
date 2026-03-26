@@ -1,0 +1,79 @@
+:root {
+    --bg-cor: #f0f2f5;
+    --cor-notas: #fffbe6;
+    --cor-calc: #ffffff;
+    --cor-botao: #f1f1f1;
+    --cor-operador: #ff9f0a;
+    --cor-igual: #34c759;
+    --borda-raio: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-cor);
+}
+
+/* Área de Notas */
+#bloco-notas {
+    flex: 1;
+    background-color: var(--cor-notas);
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+#txt-notas {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    resize: none;
+    outline: none;
+}
+
+/* Área da Calculadora */
+#calculadora {
+    flex: 1.2; /* Um pouco maior que as notas para caber os botões */
+    background-color: var(--cor-calc);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+#display {
+    width: 100%;
+    height: 50px;
+    font-size: 1.8rem;
+    text-align: right;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: var(--borda-raio);
+    border: 1px solid #eee;
+    background: #f9f9f9;
+}
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    flex: 1;
+}
+
+button {
+    border: none;
+    border-radius: var(--borda-raio);
+    background-color: var(--cor-botao);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:active { filter: brightness(0.9); }
+
+.operador { background-color: var(--cor-operador); color: white; }
+.igual { background-color: var(--cor-igual); color: white; grid-column: span 2; }
+.limpar { background-color: #ff3b30; color: white; }
